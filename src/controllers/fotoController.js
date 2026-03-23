@@ -1,6 +1,6 @@
-import fs from 'fs/promisses';
+import fs from 'fs/promises';
 import AlunoModel from '../models/AlunosModel.js'
-import { processarFoto, removerFoto } from '../utils/fotoHelper';
+import { processarFoto, removerFoto } from '../utils/fotoHelper.js';
 
 export const verFoto = async (req, res) => {
     try {
@@ -10,17 +10,17 @@ export const verFoto = async (req, res) => {
             return res.status(400).json({ error: 'O ID enviado não é um número válido.' });
         }
 
-        const aluno = await AlunosModel.buscarPorId(parseInt(id));
+        const aluno = await AlunoModel.buscarPorId(parseInt(id));
 
         if (!aluno) {
             return res.status(404).json({ error: 'Registro de aluno não encontrado.' });
         }
         if (!aluno.foto) {
             return res.status(404).json({
-                error: 'Este aluno não possui foto cadastrada' 
-            })
+                error: 'Este aluno não possui foto cadastrada',
+            });
         }
-        return res.sendFile(aluno.foto, { root: '.'})
+        return res.sendFile(aluno.foto, { root: '.' });
     } catch (error) {
         console.error('Erro ao buscar:', error);
         return res.status(500).json({ error: 'Erro ao buscar registro de aluno.' });

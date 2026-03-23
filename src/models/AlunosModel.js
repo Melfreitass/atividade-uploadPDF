@@ -6,6 +6,7 @@ export default class AlunosModel {
         this.nome = nome;
         this.escola = escola;
         this.turma = turma;
+        this.foto = foto;
     }
 
     async criar() {
